@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-recruiting-buddy",
+  "version": "0.1.0",
+  "description": "Conector de AI Recruiting Buddy y skills para analizar CVs, armar búsquedas y manejar el banco de candidatos.",
+  "author": { "name": "SwellData" },
+  "homepage": "https://recruitingbuddy.swelldata.ai",
+  "keywords": ["recruiting", "cv", "reclutamiento", "candidatos"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Recruiting Buddy",
+        "shortDescription": "Analizá CVs y armá búsquedas desde el chat.",
+        "longDescription": "Cargá CVs del mail a tu banco de candidatos, armá búsquedas a partir de un aviso, encontrá a los que encajan y pedí la lista corta, el informe o la comparativa. Todo corre con tu cuenta de AI Recruiting Buddy, tus permisos y tus cupos, y lo que gasta cupo se confirma antes.",
+        "developerName": "SwellData",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://recruitingbuddy.swelldata.ai",
+        "privacyPolicyURL": "https://recruitingbuddy.swelldata.ai/privacidad",
+        "defaultPrompt": [
+          "¿Qué puedo hacer con AI Recruiting Buddy?",
+          "Pasame en una tabla los 5 mejores candidatos de mi última búsqueda."
+        ]
+      }
+    }
+  }
+}

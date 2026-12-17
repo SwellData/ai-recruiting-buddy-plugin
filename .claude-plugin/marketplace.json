@@ -1,0 +1,14 @@
+{
+  "name": "swelldata",
+  "owner": {
+    "name": "SwellData"
+  },
+  "description": "Plugins de SwellData para Claude.",
+  "plugins": [
+    {
+      "name": "ai-recruiting-buddy",
+      "source": "./plugins/ai-recruiting-buddy",
+      "description": "Conector de AI Recruiting Buddy y skills para analizar CVs, armar búsquedas y manejar el banco de candidatos desde Claude."
+    }
+  ]
+}

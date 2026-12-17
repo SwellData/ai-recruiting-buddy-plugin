@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-recruiting-buddy": {
+      "type": "http",
+      "url": "https://recruitingbuddy.swelldata.ai/api/mcp"
+    }
+  }
+}

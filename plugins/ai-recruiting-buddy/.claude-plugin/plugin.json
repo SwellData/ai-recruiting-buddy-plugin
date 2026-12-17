@@ -1,0 +1,16 @@
+{
+  "name": "ai-recruiting-buddy",
+  "version": "0.1.0",
+  "description": "Conector de AI Recruiting Buddy y skills para analizar CVs, armar búsquedas y manejar el banco de candidatos desde Claude.",
+  "author": {
+    "name": "SwellData"
+  },
+  "homepage": "https://recruitingbuddy.swelldata.ai",
+  "keywords": [
+    "recruiting",
+    "cv",
+    "reclutamiento",
+    "candidatos"
+  ],
+  "privacyPolicyUrl": "https://recruitingbuddy.swelldata.ai/privacidad"
+}
