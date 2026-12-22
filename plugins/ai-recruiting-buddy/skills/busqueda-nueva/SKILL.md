@@ -7,16 +7,16 @@ description: Cómo armar una búsqueda en AI Recruiting Buddy, encontrarle candi
 
 Si la búsqueda ya existe, salteá el paso 1 y buscala con `listar_busquedas`.
 
-Valen las reglas de la skill `ai-recruiting-buddy`. La que más pesa acá: **buscar candidatos del banco y analizar gastan cupo, y se confirman con el recruiter antes**, siempre con la vista previa. Al hablar con el recruiter, decile "perfil de búsqueda", no "preset".
+Valen las reglas de la skill `ai-recruiting-buddy`. La que más pesa acá: **buscar candidatos del banco y analizar gastan cupo, y se confirman con el recruiter antes**, siempre con la vista previa.
 
 ## 1. Crear la búsqueda
 
-- Necesitás el aviso del puesto o saber qué preset usar. Si el recruiter no te dio ninguno de los dos, pedíselo.
-- Mirá antes `listar_presets`: si hay uno que encaja con el puesto, proponé usarlo (`preset_id`). Generar uno nuevo desde el aviso tiene un tope diario.
-- Si el recruiter quiere revisar el preset antes, o dictó qué evaluar, armalo primero con la skill `presets` y después usá su `preset_id`.
-- Si no, `crear_busqueda` con `descripcion_del_puesto` (el texto completo del aviso) genera el preset y lo guarda. Para un aviso en PDF, leelo vos y mandá el texto.
+- Necesitás el aviso del puesto o saber qué perfil de búsqueda usar. Si el recruiter no te dio ninguno de los dos, pedíselo.
+- Mirá antes `listar_perfiles`: si hay uno que encaja con el puesto, proponé usarlo (`perfil_id`). Generar uno nuevo desde el aviso tiene un tope diario.
+- Si el recruiter quiere revisar el perfil antes, o dictó qué evaluar, armalo primero con la skill `perfiles-de-busqueda` y después usá su `perfil_id`.
+- Si no, `crear_busqueda` con `descripcion_del_puesto` (el texto completo del aviso) genera el perfil de búsqueda y lo guarda. Para un aviso en PDF, leelo vos y mandá el texto.
 - El nombre de la búsqueda: el que diga el recruiter, o uno corto con el puesto ("Backend Kotlin Sr.").
-- El umbral es el puntaje desde el que un candidato puede quedar preaprobado (además tiene que cumplir las condiciones del preset). Si el recruiter no lo dijo, no lo mandes: queda en 7. Desde el chat no se cambia después.
+- El umbral es el puntaje desde el que un candidato puede quedar preaprobado (además tiene que cumplir las condiciones del perfil). Si el recruiter no lo dijo, no lo mandes: queda en 7. Desde el chat no se cambia después.
 - Después de `crear_busqueda`, mostrale el puesto, el stack requerido y las condiciones de preaprobado, y pasale el `link` por si quiere ajustarlo en la web antes de analizar. Si lo va a ajustar, esperá a que te avise.
 
 ## 2. Encontrar candidatos en el banco
@@ -26,7 +26,7 @@ Dos caminos, según el pedido:
 - **Buscar candidatos contra todo el banco** (el más común): `buscar_candidatos_en_banco` con `confirmado: false` dice cuántos CVs hay que leer. Mostraselo, y con su sí, llamala con `confirmado: true` y el `codigo_de_confirmacion` de la vista previa. Repetí la misma llamada mientras `pendientes` sea mayor que 0, cada vez con el `codigo_de_confirmacion` nuevo que trae la respuesta, contando el avance con `conteo`. Si quedan `no_se_pudo_revisar`, ofrecé reintentarlos con `reintentar_fallidos: true` (con su vista previa). Si aparece `aviso`, frená y contáselo.
 - **Búsqueda puntual en el banco:** si el recruiter pide algo concreto ("los que tengan Kotlin y vivan en Córdoba"), usá `buscar_en_banco` con esos filtros. Podés pasarle esos ids a `buscar_candidatos_en_banco` (`ids_en_banco`) si además quiere saber cuáles encajan con la búsqueda.
 
-Si el recruiter agrega un criterio que no está en el preset ("que viva en Córdoba"), pasalo en `indicaciones`. Cambiar las indicaciones hace que se vuelva a leer todo el banco para esa búsqueda: no las cambies entre llamadas de una misma revisión.
+Si el recruiter agrega un criterio que no está en el perfil ("que viva en Córdoba"), pasalo en `indicaciones`. Cambiar las indicaciones hace que se vuelva a leer todo el banco para esa búsqueda: no las cambies entre llamadas de una misma revisión.
 
 Cómo filtra `buscar_en_banco`, para no perder candidatos:
 

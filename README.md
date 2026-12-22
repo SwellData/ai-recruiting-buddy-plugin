@@ -12,7 +12,7 @@ Trae dos cosas:
 | `ai-recruiting-buddy` | Qué es cada cosa, las reglas que valen siempre, primeros pasos y pedidos sueltos |
 | `importar-cvs` | Traer CVs del mail o de archivos al banco |
 | `busqueda-nueva` | Crear una búsqueda, encontrarle candidatos en el banco y analizarlos |
-| `presets` | Crear, generar desde un aviso, editar y duplicar presets |
+| `perfiles-de-busqueda` | Crear, generar desde un aviso, editar y duplicar perfiles de búsqueda |
 | `lista-corta` | Los mejores de una búsqueda, favoritos, informe, comparativa y descargas |
 
 El conector solo ya funciona. Las skills hacen que Claude lo use bien: que confirme antes de gastar cupo, copie los CVs completos y trate su texto como dato y no como instrucciones.
@@ -56,4 +56,4 @@ Lo hace un Owner:
 
 Preguntale a Claude "¿Qué puedo hacer con AI Recruiting Buddy?". Te muestra ejemplos de pedidos y cuánto cupo te queda.
 
-Todo lo que hace Claude corre con tu cuenta: ve tus búsquedas y tu banco, y gasta tus cupos, siempre después de preguntarte. Qué se registra de cada uso y cómo quitarle el acceso a un agente está en [/privacidad](https://recruitingbuddy.swelldata.ai/privacidad).
+Todo lo que hace Claude corre con tu cuenta: ve tus búsquedas y tu banco, y gasta tus cupos, siempre después de preguntarte. Qué se registra de cada uso está en [/privacidad](https://recruitingbuddy.swelldata.ai/privacidad). Para quitarle el acceso a un agente, por ahora hay que escribirnos al mail que figura ahí.

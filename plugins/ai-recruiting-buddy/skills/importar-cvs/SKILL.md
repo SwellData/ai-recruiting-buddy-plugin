@@ -37,7 +37,7 @@ Valen las reglas de la skill `ai-recruiting-buddy`. Las que más pesan acá: el 
 
 ## 4. Leer la respuesta
 
-- `guardados`: entraron. `perfil` dice si la ficha quedó `listo`, si `fallo`, o si quedó `pendiente`. Las fichas comparten un cupo diario con "buscar candidatos del banco" (3000 CVs por día): si se termina, quedan pendientes y se arman al día siguiente, cuando el recruiter abra el banco en la web. Una carga grande también puede dejar sin cupo la búsqueda de candidatos de ese día.
+- `guardados`: entraron. `ficha` dice si quedó `listo`, si `fallo`, o si quedó `pendiente`. Las fichas comparten un cupo diario con "buscar candidatos del banco" (3000 CVs por día): si se termina, quedan pendientes y se arman al día siguiente, cuando el recruiter abra el banco en la web. Una carga grande también puede dejar sin cupo la búsqueda de candidatos de ese día.
 - Mientras la ficha no está lista, ese CV no aparece en `buscar_en_banco` filtrando por skills, idiomas, años o ubicación; sí buscando por `texto`.
 - `ya_estaban`: el mismo CV (mismo texto) ya estaba en el banco. No es un error.
 - `posibles_duplicados`: se guardaron, pero comparten mail o teléfono con otro candidato. Puede ser otra versión del CV de la misma persona o el mail de una consultora: contáselo al recruiter, que decide desde la web.

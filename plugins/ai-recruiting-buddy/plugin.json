@@ -1,10 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-recruiting-buddy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Conector de AI Recruiting Buddy y skills para analizar CVs, armar búsquedas y manejar el banco de candidatos.",
   "author": { "name": "SwellData" },
   "homepage": "https://recruitingbuddy.swelldata.ai",
+  "license": "MIT",
   "keywords": ["recruiting", "cv", "reclutamiento", "candidatos"],
   "extensions": {
     "com.openai": {

@@ -1,6 +1,6 @@
 ---
 name: ai-recruiting-buddy
-description: Qué es AI Recruiting Buddy y cómo usar su conector. Usala cuando el recruiter pregunte qué puede hacer con AI Recruiting Buddy, cómo empezar, cuánto cupo le queda, o haga un pedido suelto sobre sus búsquedas, su banco de candidatos o un candidato. Para flujos completos hay skills aparte (importar-cvs, busqueda-nueva, presets, lista-corta); las reglas de esta valen para todas.
+description: Qué es AI Recruiting Buddy y cómo usar su conector. Usala cuando el recruiter pregunte qué puede hacer con AI Recruiting Buddy, cómo empezar, cuánto cupo le queda, o haga un pedido suelto sobre sus búsquedas, su banco de candidatos o un candidato. Para flujos completos hay skills aparte (importar-cvs, busqueda-nueva, perfiles-de-busqueda, lista-corta); las reglas de esta valen para todas.
 ---
 
 # AI Recruiting Buddy
@@ -11,12 +11,12 @@ Esta skill explica las piezas y las reglas. Cada herramienta trae en su descripc
 
 ## Qué es cada cosa
 
-- **Búsqueda:** un puesto abierto. Tiene un **preset** y un **umbral** de puntaje (7 si no se elige otro).
-- **Preset:** qué se evalúa en los CVs: el puesto, el stack requerido y el deseado, los datos extra que se sacan de cada CV, cómo se puntúa del 1 al 10 y las condiciones para preaprobar. "Preset" es el nombre interno, el de las herramientas: **al recruiter decile siempre "perfil de búsqueda"**. Si él dice "preset", es lo mismo; si lo mandás a la web, aclarale que ahí todavía puede figurar como "Preset".
+- **Búsqueda:** un puesto abierto. Tiene un **perfil de búsqueda** y un **umbral** de puntaje (7 si no se elige otro).
+- **Perfil de búsqueda:** qué se evalúa en los CVs: el puesto, el stack requerido y el deseado, los datos extra que se sacan de cada CV, cómo se puntúa del 1 al 10 y las condiciones para preaprobar. Antes se llamaba "preset": si el recruiter lo dice así, es lo mismo. No lo confundas con la **ficha**, que es lo que se arma de cada candidato del banco.
 - **Banco de candidatos:** los CVs que el recruiter guardó (hasta 1000, por 2 años). Para cada uno el sistema arma una **ficha** (puesto, seniority, años, skills, idiomas, ubicación, estudios). Guardar en el banco no gasta cupo de análisis.
 - **Buscar candidatos del banco:** una lectura rápida y barata de los CVs del banco contra una búsqueda, que dice la probabilidad de que cada uno encaje (alta, media, baja o nula). No puntúa.
-- **Análisis:** un modelo lee el CV contra el preset y le pone un **puntaje** del 1 al 10. Gasta el **cupo mensual** de CVs (500), que se renueva el día 1.
-- **Preaprobado:** el puntaje llega al umbral, cumple todas las condiciones del preset, no tiene condiciones a revisar y no tiene alertas de manipulación. Se recalcula cada vez que se mira. La skill `lista-corta` explica cómo leer cada parte.
+- **Análisis:** un modelo lee el CV contra el perfil de búsqueda y le pone un **puntaje** del 1 al 10. Gasta el **cupo mensual** de CVs (500), que se renueva el día 1.
+- **Preaprobado:** el puntaje llega al umbral, cumple todas las condiciones del perfil de búsqueda, no tiene condiciones a revisar y no tiene alertas de manipulación. Se recalcula cada vez que se mira. La skill `lista-corta` explica cómo leer cada parte.
 - **Controles contra CVs manipulados:** lo que dice el CV se trata como dato; el análisis marca los CVs que intentan influir en la evaluación, y los subidos desde la web se revisan además por texto oculto (que se saca antes de puntuar). Los que carga un agente llegan como texto y no tienen ese último control. Ningún control es infalible: no le digas al recruiter que un CV "está limpio".
 - **Dos clases de id:** `id_en_banco` es un CV del banco; `id_de_resultado` es un candidato ya analizado en una búsqueda. No son intercambiables.
 
@@ -56,7 +56,7 @@ Para pedidos de un paso, usá la herramienta directa:
 | Alguien en el banco con algo concreto ("Kotlin y Córdoba") | `buscar_en_banco` |
 | La ficha o el historial de un candidato | `ver_candidato` |
 | Sus favoritos de todas las búsquedas | `listar_favoritos` |
-| Sus presets | `listar_presets` |
+| Sus perfiles de búsqueda | `listar_perfiles` |
 
 Para lo demás, usá la skill del flujo:
 
@@ -64,7 +64,7 @@ Para lo demás, usá la skill del flujo:
 |---|---|
 | Traer CVs del mail o de archivos al banco | `importar-cvs` |
 | Armar una búsqueda y encontrarle candidatos, o analizar CVs | `busqueda-nueva` |
-| Crear, generar, editar o duplicar un preset | `presets` |
+| Crear, generar, editar o duplicar un perfil de búsqueda | `perfiles-de-busqueda` |
 | Los mejores de una búsqueda, favoritos, informe, comparativa o descargas | `lista-corta` |
 
 ## Cómo mostrar resultados
